@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MRD ARQ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="src/icon.png">
+
+  <!-- ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg:#0d0d0dff;
+      --primary:#4e2d0cff;
+      --text:#ffffff;
+      --muted:#b8b8b8;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    section{
+      padding:100px 8%;
+      position:relative;
+    }
+
+    .container{
+      max-width:1400px;
+      margin:auto;
+      position:relative;
+      z-index:2;
+    }
+
+    .blur{
+      position:absolute;
+      width:350px;
+      height:350px;
+      background:var(--primary);
+      filter:blur(180px);
+      opacity:.16;
+      z-index:0;
+    }
+
+    .blur.one{
+      top:-100px;
+      left:-120px;
+    }
+
+    .blur.two{
+      right:-100px;
+      bottom:-100px;
+    }
+
+    /* HEADER */
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:999;
+      padding:24px 8%;
+      background:rgba(13,13,13,.4);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .logo img{
+      width:130px;
+      object-fit:contain;
+      cursor:pointer;
+    }
+
+    .menu{
+      display:flex;
+      gap:35px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#fff;
+      font-size:14px;
+      position:relative;
+      transition:.3s;
+      white-space:nowrap;
+    }
+
+    .menu a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:1px;
+      background:#c28a4b;
+      transition:.3s;
+    }
+
+    .menu a:hover::after{
+      width:100%;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      overflow:hidden;
+      padding-top:160px;
+
+      background:
+      linear-gradient(to top,
+      #0d0d0d 0%,
+      rgba(13,13,13,.96) 15%,
+      rgba(13,13,13,.7) 40%,
+      rgba(13,13,13,.2) 70%,
+      rgba(13,13,13,.1) 100%),
+      url('src/background.png');
+
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+    }
+
+    .hero-content{
+      max-width:950px;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero h1{
+      font-size:56px;
+      line-height:1.15;
+      margin-bottom:25px;
+      font-weight:700;
+    }
+
+    .hero p{
+      max-width:700px;
+      margin:auto;
+      color:var(--muted);
+      line-height:1.9;
+      font-size:17px;
+    }
+
+    .btn{
+      display:inline-flex;
+      margin-top:35px;
+      background:var(--primary);
+      color:#fff;
+      text-decoration:none;
+      padding:16px 34px;
+      border-radius:14px;
+      transition:.3s;
+      font-weight:500;
+      border:1px solid transparent;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+      border-color:#c28a4b;
+      box-shadow:0 0 25px rgba(78,45,12,.5);
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
+      margin-top:80px;
+    }
+
+    .stat{
+      padding:35px;
+      background:rgba(255,255,255,.03);
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter:blur(10px);
+    }
+
+    .stat h2{
+      font-size:44px;
+      color:#d9a15f;
+    }
+
+    .stat p{
+      margin-top:10px;
+      font-size:15px;
+    }
+
+    /* TITLES */
+
+    .section-title{
+      margin-bottom:60px;
+    }
+
+    .section-title span{
+      color:#d9a15f;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-size:13px;
+    }
+
+    .section-title h2{
+      font-size:52px;
+      line-height:1.2;
+      margin-top:10px;
+    }
+
+    /* ABOUT */
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:80px;
+      align-items:center;
+    }
+
+    .about-image img{
+      width:100%;
+      border-radius:28px;
+      border:1px solid rgba(255,255,255,.06);
+      object-fit:cover;
+      display:block;
+    }
+
+    .about-text p{
+      color:var(--muted);
+      line-height:1.9;
+      margin-bottom:20px;
+    }
+
+    /* PROCESS */
+
+    .process-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+    }
+
+    .process-card{
+      padding:35px;
+      border-radius:24px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06);
+      transition:.3s;
+    }
+
+    .process-card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(194,138,75,.4);
+    }
+
+    .process-number{
+      color:#d9a15f;
+      margin-bottom:18px;
+      font-size:14px;
+    }
+
+    .process-card h3{
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .process-card p{
+      color:var(--muted);
+      line-height:1.8;
+      font-size:15px;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
+    }
+
+    .project{
+      position:relative;
+      overflow:hidden;
+      border-radius:26px;
+      border:1px solid rgba(255,255,255,.08);
+      cursor:pointer;
+      text-decoration:none;
+      user-select:none;
+    }
+
+    .project img{
+      width:100%;
+      height:330px;
+      object-fit:cover;
+      display:block;
+      transition:.5s;
+    }
+
+    .project:hover img{
+      transform:scale(1.08);
+      opacity:.75;
+    }
+
+    .project-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,.9), transparent);
+      display:flex;
+      align-items:flex-end;
+      padding:30px;
+    }
+
+    .project-overlay h3{
+      color:#fff;
+      font-size:24px;
+      user-select:none;
+    }
+
+    /* FEEDBACKS */
+
+    .feedback-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+
+    .feedback{
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:24px;
+      padding:35px;
+      height:100%;
+    }
+
+    .feedback-top{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:25px;
+    }
+
+    .feedback-top img{
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      object-fit:cover;
+      flex-shrink:0;
+    }
+
+    .feedback h4{
+      font-size:18px;
+    }
+
+    .feedback p{
+      color:var(--muted);
+      line-height:1.9;
+      font-size:15px;
+    }
+
+    /* CTA FINAL */
+
+    .cta-final{
+      background:linear-gradient(145deg, rgba(78,45,12,.35), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:40px;
+      text-align:center;
+      padding:90px 50px;
+    }
+
+    .cta-final h2{
+      font-size:58px;
+      line-height:1.2;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .cta-final p{
+      color:var(--muted);
+      max-width:720px;
+      margin:25px auto 0;
+      line-height:1.9;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:70px 8% 40px;
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+
+    .footer-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:start;
+    }
+
+    .footer-left{
+      display:flex;
+      flex-direction:column;
+      gap:25px;
+    }
+
+    .footer-logo img{
+      width:150px;
+      cursor:pointer;
+    }
+
+    .footer-left p{
+      color:#a9a9a9;
+      line-height:1.8;
+      max-width:450px;
+      font-size:14px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background:rgba(255,255,255,.04);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      color:#fff;
+      font-size:18px;
+      transition:.3s;
+    }
+
+    .socials a:hover{
+      background:var(--primary);
+      transform:translateY(-4px);
+    }
+
+    .map{
+      width:100%;
+      height:260px;
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.06);
+    }
+
+    .map iframe{
+      width:100%;
+      height:100%;
+      border:none;
+      filter:grayscale(100%) invert(92%) contrast(90%);
+    }
+
+    .copyright{
+      margin-top:40px;
+      text-align:center;
+      color:#888;
+      font-size:14px;
+    }
+
+    /* ANIMATION */
+
+    .reveal{
+      opacity:0;
+      transform:translateY(70px);
+      transition:1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1100px){
+
+      .about-grid,
+      .process-grid,
+      .projects-grid,
+      .feedback-grid,
+      .footer-content,
+      .hero-stats{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding-top:180px;
+      }
+
+      .hero h1{
+        font-size:46px;
+      }
+
+      .section-title h2{
+        font-size:42px;
+      }
+
+      .cta-final h2{
+        font-size:42px;
+      }
+
+      .footer-content{
+        gap:40px;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      header{
+        padding:18px 5%;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:18px;
+      }
+
+      .menu{
+        width:100%;
+        justify-content:center;
+        gap:20px;
+      }
+
+      section{
+        padding:90px 5%;
+      }
+
+      .hero{
+        min-height:auto;
+        padding-top:220px;
+        padding-bottom:120px;
+      }
+
+      .hero h1{
+        font-size:38px;
+      }
+
+      .hero p{
+        font-size:15px;
+        line-height:1.8;
+      }
+
+      .hero-stats{
+        margin-top:50px;
+      }
+
+      .stat{
+        padding:28px;
+      }
+
+      .stat h2{
+        font-size:34px;
+      }
+
+      .section-title{
+        margin-bottom:40px;
+      }
+
+      .section-title h2{
+        font-size:34px;
+      }
+
+      .about-grid{
+        gap:40px;
+      }
+
+      .process-grid{
+        gap:20px;
+      }
+
+      .process-card{
+        padding:28px;
+      }
+
+      .projects-grid{
+        gap:20px;
+      }
+
+      .project img{
+        height:260px;
+      }
+
+      .feedback-grid{
+        gap:20px;
+      }
+
+      .feedback{
+        padding:28px;
+      }
+
+      .cta-final{
+        padding:60px 25px;
+        border-radius:28px;
+      }
+
+      .cta-final h2{
+        font-size:34px;
+      }
+
+      .cta-final p{
+        font-size:15px;
+      }
+
+      footer{
+        padding:45px 5%;
+      }
+
+      /* FOOTER MOBILE */
+
+      .footer-content{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .footer-left{
+        align-items:center;
+      }
+
+      .footer-left p,
+      .socials,
+      .map,
+      .copyright{
+        display:none;
+      }
+
+      .footer-logo img{
+        width:140px;
+      }
+
+    }
+
+    @media(max-width:480px){
+
+      .hero h1{
+        font-size:32px;
+      }
+
+      .section-title h2{
+        font-size:28px;
+      }
+
+      .cta-final h2{
+        font-size:28px;
+      }
+
+      .menu{
+        gap:14px;
+      }
+
+      .menu a{
+        font-size:11px;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .project img{
+        height:220px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <nav>
+
+      <a href="#top" class="logo">
+        <img src="src/logo.png" alt="MRD ARQ">
+      </a>
+
+      <div class="menu">
+        <a href="#about">Quem somos</a>
+        <a href="#process">Porque contratar</a>
+        <a href="#projects">Projetos</a>
+        <a href="#contact">Contato</a>
+      </div>
+
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero" id="top">
+
+    <div class="blur one"></div>
+    <div class="blur two"></div>
+
+    <div class="container hero-content reveal">
+
+      <h1>
+        Arquitetura sofisticada para ambientes que inspiram
+      </h1>
+
+      <p>
+        Criamos projetos exclusivos que unem estética, funcionalidade e identidade para transformar espaços em experiências memoráveis.
+      </p>
+
+      <a
+        href="https://wa.me/5554999194922"
+        target="_blank"
+        class="btn"
+      >
+        Solicitar orçamento
+      </a>
+
+      <div class="hero-stats">
+
+        <div class="stat">
+          <h2>+10</h2>
+          <p>Anos de experiência</p>
+        </div>
+
+        <div class="stat">
+          <h2>+120</h2>
+          <p>Projetos entregues</p>
+        </div>
+
+        <div class="stat">
+          <h2>+15</h2>
+          <p>Cidades atendidas</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="container about-grid">
+
+      <div class="about-image reveal">
+        <img src="src/about.png" alt="">
+      </div>
+
+      <div class="about-text reveal">
+
+        <div class="section-title">
+          <span>Quem Somos</span>
+          <h2>Arquitetura com identidade e propósito</h2>
+        </div>
+
+        <p>
+          A MRD ARQ desenvolve projetos arquitetônicos sofisticados, funcionais e estratégicos, criando ambientes que valorizam estética, conforto e experiência.
+        </p>
+
+        <p>
+          Cada detalhe é pensado para refletir personalidade, exclusividade e conexão entre o espaço e as pessoas que vivem nele.
+        </p>
+
+        <a
+          href="https://wa.me/5554999194922"
+          target="_blank"
+          class="btn"
+        >
+          Quero meu projeto
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROCESS -->
+
+  <section id="process">
+
+    <div class="blur one"></div>
+
+    <div class="container">
+
+      <div class="section-title reveal">
+        <span>Porque contratar</span>
+        <h2>Nosso processo criativo</h2>
+      </div>
+
+      <div class="process-grid">
+
+        <div class="process-card reveal">
+          <div class="process-number">01</div>
+          <h3>Briefing</h3>
+          <p>
+            Entendemos as necessidades, referências e objetivos para criar um projeto alinhado à essência do cliente.
+          </p>
+        </div>
+
+        <div class="process-card reveal">
+          <div class="process-number">02</div>
+          <h3>Conceito</h3>
+          <p>
+            Desenvolvemos soluções inteligentes que unem estética, circulação e funcionalidade.
+          </p>
+        </div>
+
+        <div class="process-card reveal">
+          <div class="process-number">03</div>
+          <h3>Execução</h3>
+          <p>
+            Organizamos cada etapa técnica para garantir qualidade, alinhamento e eficiência no resultado final.
+          </p>
+        </div>
+
+        <div class="process-card reveal">
+          <div class="process-number">04</div>
+          <h3>Entrega</h3>
+          <p>
+            Finalizamos ambientes sofisticados e preparados para gerar impacto e valorização.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <div class="container">
+
+      <div class="section-title reveal">
+        <span>Projetos</span>
+        <h2>Ambientes pensados nos mínimos detalhes</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <a href="https://www.behance.net/gallery/249023899/Sagrada-Familia-Projeto-Arquitetonico" target="_blank" class="project reveal">
+
+          <img src="src/project1.png" alt="">
+
+          <div class="project-overlay">
+            <h3>Projeto Corporativo</h3>
+          </div>
+
+        </a>
+
+        <a href="https://www.behance.net/gallery/249024171/MRD-ARQ-PVC-Projeto-Arquitetonico" target="_blank" class="project reveal">
+
+          <img src="src/project2.png" alt="">
+
+          <div class="project-overlay">
+            <h3>Projeto Comercial</h3>
+          </div>
+
+        </a>
+
+        <a href="https://www.behance.net/gallery/249024495/Residencial-Projeto-Arquitetonico" target="_blank" class="project reveal">
+
+          <img src="src/project3.png" alt="">
+
+          <div class="project-overlay">
+            <h3>Design de Interiores</h3>
+          </div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEEDBACKS -->
+
+  <section>
+
+    <div class="blur two"></div>
+
+    <div class="container">
+
+      <div class="section-title reveal">
+        <span>Feedbacks</span>
+        <h2>O que dizem sobre a MRD ARQ</h2>
+      </div>
+
+      <div class="feedback-grid">
+
+        <div class="feedback reveal">
+
+          <div class="feedback-top">
+            <img src="src/client1.png" alt="">
+            <div>
+              <h4>Marcelo Bombarda</h4>
+            </div>
+          </div>
+
+          <p>
+            “Foram responsáveis por "construírem" nosso sonho sem dores de cabeça. Empresa e profissionais que indico.”
+          </p>
+
+        </div>
+
+        <div class="feedback reveal">
+
+          <div class="feedback-top">
+            <img src="src/client2.png" alt="">
+            <div>
+              <h4>Ricardo Bof</h4>
+            </div>
+          </div>
+
+          <p>
+            “Experiência muito boa, profissionais comprometidos e extremamente qualificados, desde o projeto e a execução!!”
+          </p>
+
+        </div>
+
+        <div class="feedback reveal">
+
+          <div class="feedback-top">
+            <img src="src/client3.png" alt="">
+            <div>
+              <h4>Mauricio Maso</h4>
+            </div>
+          </div>
+
+          <p>
+            “Pessoal extremamente competente e disposto a resolver os problemas da obra!”
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA FINAL -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="cta-final reveal">
+
+        <h2>
+          Vamos transformar seu espaço em algo memorável
+        </h2>
+
+        <p>
+          Entre em contato com a MRD ARQ e descubra como podemos criar ambientes sofisticados, estratégicos e alinhados à sua essência.
+        </p>
+
+        <a
+          href="https://wa.me/5554999194922"
+          target="_blank"
+          class="btn"
+        >
+          Agendar reunião
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <div class="footer-left">
+
+        <a href="#top" class="footer-logo">
+          <img src="src/logo.png" alt="MRD ARQ">
+        </a>
+
+        <p>
+          Arquitetura sofisticada, estratégica e funcional para transformar ambientes em experiências únicas.
+        </p>
+
+        <div class="socials">
+
+          <a href="https://www.instagram.com/mrd.arq/" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="https://www.behance.net/maicondoerzba" target="_blank">
+            <i class="fab fa-behance"></i>
+          </a>
+
+          <a href="https://wa.me/5554999194922" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="map">
+
+        <iframe
+          src="https://www.google.com/maps?q=Vacaria+RS&output=embed"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 MRD ARQ. Todos os direitos reservados.
+    </div>
+
+  </footer>
+
+  <!-- ANIMATION SCRIPT -->
+
+  <script>
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealOnScroll(){
+
+      reveals.forEach((element)=>{
+
+        const windowHeight = window.innerHeight;
+        const revealTop = element.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if(revealTop < windowHeight - revealPoint){
+          element.classList.add('active');
+        }
+
+      });
+
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+
+    revealOnScroll();
+
+  </script>
+
+</body>
+</html>
